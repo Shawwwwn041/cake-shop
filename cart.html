@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport：讓手機用正確寬度顯示，RWD 一定要有 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="古早味現烤蛋糕店的網站，可以瀏覽商品、加入購物車、線上預約取貨時段。">
+  <title>購物車｜店名待定</title>
+  <meta name="claude:search" content="一間虛構古早味蛋糕店的多頁商店網站，是網頁程式設計期末作業。有大圖輪播、商品分類與搜尋、購物車、預約取貨表單，以及整理使用技術的加分頁。米白底配深可可色與蜂蜜色，使用真實甜點照片。">
+  <!-- Google Fonts：標題用思源宋體、內文用思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 最上方公告列 -->
+  <div class="topbar">線上預約，到店免排隊　｜　每天 11:00 第一批出爐</div>
+
+  <!-- 頁首：每一頁都一樣 -->
+  <header class="site-header" id="navbar">
+    <nav class="navbar wrap">
+      <a href="index.html" class="logo"><span class="shop-name">店名待定</span><small>古早味現烤蛋糕</small></a>
+      <ul class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="products.html">商品</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="order.html">預約取貨</a></li>
+          <li><a href="cart.html" class="cart-link active" aria-label="購物車"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>購物車<span class="cart-count" hidden>0</span></a></li>
+      </ul>
+      <button class="menu-btn" aria-label="開啟選單" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="section-head" style="text-align:left;margin-bottom:30px">
+        <h2>購物車</h2>
+      </div>
+      <div id="cart-area"></div>
+    </div>
+  </main>
+
+  <!-- 頁尾：用 Grid 分成四欄 -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="shop-name">店名待定</span>
+        <p>每天現烤的古早味蛋糕，用最簡單的雞蛋、麵粉和牛奶，烤出記憶裡的味道。</p>
+      </div>
+      <div>
+        <h4>逛逛</h4>
+        <ul>
+          <li><a href="products.html">全部商品</a></li>
+          <li><a href="order.html">預約取貨</a></li>
+          <li><a href="cart.html">購物車</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>關於</h4>
+        <ul>
+          <li><a href="about.html">品牌故事</a></li>
+          <li><a href="about.html#faq">常見問題</a></li>
+          <li><a href="tech.html">本站使用的網頁技術</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>新品通知</h4>
+        <p>留下 Email，新口味上市第一個知道。</p>
+        <form class="newsletter" id="newsletter" onsubmit="event.preventDefault(); showToast('謝謝訂閱！（練習網站，不會真的寄信）'); this.reset();">
+          <input type="email" required placeholder="你的 Email" aria-label="Email">
+          <button class="btn btn-small" type="submit">訂閱</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 <span class="shop-name">店名待定</span>　網頁程式設計期末作業（虛構店家）</span>
+      <span>照片來源：Pexels（<a href="tech.html#credits">出處</a>）</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const area = document.getElementById("cart-area");
+
+    function renderCart() {
+      const cart = getCart();
+      if (cart.length === 0) {
+        area.innerHTML = `
+          <div class="empty">
+            <p>購物車還是空的。</p>
+            <p style="margin-top:20px"><a class="btn" href="products.html">去逛逛商品</a></p>
+          </div>`;
+        return;
+      }
+
+      let total = 0;
+      let count = 0;
+      const rows = cart.map(function (c) {
+        const p = PRODUCTS.find(function (x) { return x.id === c.id; });  // 用編號找到商品
+        const subtotal = p.price * c.qty;
+        total += subtotal;
+        count += c.qty;
+        return `
+          <div class="cart-item">
+            <img src="${photo(p.photo)}" alt="${p.name}">
+            <div><h3>${p.name}</h3><p class="unit">NT$ ${p.price} / 個</p></div>
+            <div class="qty">
+              <button onclick="changeQty(${p.id}, -1)" aria-label="減少">−</button>
+              <span>${c.qty}</span>
+              <button onclick="changeQty(${p.id}, 1)" aria-label="增加">+</button>
+            </div>
+            <div class="subtotal">NT$ ${subtotal}</div>
+          </div>`;
+      }).join("");
+
+      area.innerHTML = `
+        <div class="cart-layout" id="cart-table">
+          <div>${rows}
+            <button class="text-btn" onclick="clearCart()">清空購物車</button>
+          </div>
+          <aside class="summary">
+            <h2>訂單摘要</h2>
+            <div class="summary-row"><span>商品數量</span><span>${count} 件</span></div>
+            <div class="summary-row"><span>取貨方式</span><span>到店自取</span></div>
+            <div class="summary-total"><span>總計</span><span>NT$ ${total}</span></div>
+            <a class="btn" href="order.html">填寫預約資料</a>
+          </aside>
+        </div>`;
+    }
+
+    // 數量加減：減到 0 就從購物車移除
+    function changeQty(id, n) {
+      let cart = getCart();
+      const item = cart.find(function (c) { return c.id === id; });
+      item.qty += n;
+      if (item.qty <= 0) {
+        cart = cart.filter(function (c) { return c.id !== id; });
+      }
+      saveCart(cart);
+      renderCart();
+    }
+
+    function clearCart() {
+      saveCart([]);
+      renderCart();
+      showToast("購物車已清空");
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport：讓手機用正確寬度顯示，RWD 一定要有 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="古早味現烤蛋糕店的網站，可以瀏覽商品、加入購物車、線上預約取貨時段。">
+  <title>本站使用的網頁技術｜店名待定</title>
+  <meta name="claude:search" content="一間虛構古早味蛋糕店的多頁商店網站，是網頁程式設計期末作業。有大圖輪播、商品分類與搜尋、購物車、預約取貨表單，以及整理使用技術的加分頁。米白底配深可可色與蜂蜜色，使用真實甜點照片。">
+  <!-- Google Fonts：標題用思源宋體、內文用思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 最上方公告列 -->
+  <div class="topbar">線上預約，到店免排隊　｜　每天 11:00 第一批出爐</div>
+
+  <!-- 頁首：每一頁都一樣 -->
+  <header class="site-header" id="navbar">
+    <nav class="navbar wrap">
+      <a href="index.html" class="logo"><span class="shop-name">店名待定</span><small>古早味現烤蛋糕</small></a>
+      <ul class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="products.html">商品</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="order.html">預約取貨</a></li>
+          <li><a href="cart.html" class="cart-link" aria-label="購物車"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>購物車<span class="cart-count" hidden>0</span></a></li>
+      </ul>
+      <button class="menu-btn" aria-label="開啟選單" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <img src="images/honey-wide.jpg" alt="">
+    <div class="wrap">
+      <h1>本站使用的網頁技術</h1>
+      <p>點「看位置」會直接跳到使用這個技術的地方</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="tech-list">
+        <div class="tech reveal">
+          <b>01</b>
+          <div><h3>HTML5 語意標籤</h3><p>用 <code>header</code>、<code>nav</code>、<code>main</code>、<code>section</code>、<code>footer</code> 把頁面分區，結構清楚。</p></div>
+          <a class="btn btn-small btn-line" href="about.html#story">看位置：關於我們</a>
+        </div>
+        <div class="tech reveal">
+          <b>02</b>
+          <div><h3>Google Fonts 網頁字型</h3><p>標題用思源宋體、內文用思源黑體，在任何電腦上看起來都一樣。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#story">看位置：品牌故事標題</a>
+        </div>
+        <div class="tech reveal">
+          <b>03</b>
+          <div><h3>CSS 變數</h3><p>顏色和字型寫在 <code>:root</code>，全站共用，要換配色只改一處。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#times">看位置：出爐時刻表的蜂蜜色</a>
+        </div>
+        <div class="tech reveal">
+          <b>04</b>
+          <div><h3>Flexbox 排版</h3><p>導覽列的店名和選單左右排開、商品卡片底部的價格和按鈕對齊。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#navbar">看位置：導覽列</a>
+        </div>
+        <div class="tech reveal">
+          <b>05</b>
+          <div><h3>CSS Grid 排版</h3><p>商品卡片自動決定一列放幾張，分類三格、頁尾四欄都是 Grid。</p></div>
+          <a class="btn btn-small btn-line" href="products.html#product-list">看位置：商品列表</a>
+        </div>
+        <div class="tech reveal">
+          <b>06</b>
+          <div><h3>RWD 響應式設計</h3><p><code>@media</code> 在平板和手機寬度改版面，手機上選單收成漢堡按鈕。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#categories">看位置：縮小視窗看分類</a>
+        </div>
+        <div class="tech reveal">
+          <b>07</b>
+          <div><h3>CSS 轉場與漸層</h3><p><code>transition</code> 讓卡片和圖片滑過時放大浮起；大圖用漸層蓋一層讓字看得清楚。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#hot">看位置：熱門商品</a>
+        </div>
+        <div class="tech reveal">
+          <b>08</b>
+          <div><h3>JavaScript 輪播圖</h3><p><code>setInterval</code> 每 5 秒換一張，點下方橫條可以直接切換。</p></div>
+          <a class="btn btn-small btn-line" href="index.html#slider">看位置：首頁大圖</a>
+        </div>
+        <div class="tech reveal">
+          <b>09</b>
+          <div><h3>捲動淡入（IntersectionObserver）</h3><p>區塊捲進畫面時才淡入出現。</p></div>
+          <a class="btn btn-small btn-line" href="about.html#values">看位置：三個堅持</a>
+        </div>
+        <div class="tech reveal">
+          <b>10</b>
+          <div><h3>DOM 動態產生內容</h3><p>商品資料放在陣列，用 <code>map</code> 產生卡片 HTML 放進頁面。</p></div>
+          <a class="btn btn-small btn-line" href="products.html#product-list">看位置：商品列表</a>
+        </div>
+        <div class="tech reveal">
+          <b>11</b>
+          <div><h3>事件與篩選</h3><p>按分類按鈕、在搜尋框打字時，用 <code>filter</code> 即時篩選；也能讀網址參數 <code>?cat=</code>。</p></div>
+          <a class="btn btn-small btn-line" href="products.html#toolbar">看位置：篩選列</a>
+        </div>
+        <div class="tech reveal">
+          <b>12</b>
+          <div><h3>localStorage 購物車</h3><p>加入的商品存在瀏覽器，換頁或關掉再開都還在，可以加減數量。</p></div>
+          <a class="btn btn-small btn-line" href="cart.html#cart-area">看位置：購物車</a>
+        </div>
+        <div class="tech reveal">
+          <b>13</b>
+          <div><h3>表單驗證</h3><p>HTML 的 <code>required</code>、<code>pattern</code>、<code>min</code> 搭配 JavaScript，格式不對顯示紅字。</p></div>
+          <a class="btn btn-small btn-line" href="order.html#order-form">看位置：預約表單</a>
+        </div>
+        <div class="tech reveal">
+          <b>14</b>
+          <div><h3>details / summary</h3><p>不用寫程式就能做出點開收合的常見問題。</p></div>
+          <a class="btn btn-small btn-line" href="about.html#faq">看位置：常見問題</a>
+        </div>
+      </div>
+
+      <div class="section-head" id="credits" style="margin-top:80px">
+        <p class="eyebrow">CREDITS</p>
+        <h2>照片出處</h2>
+        <p>本站照片皆來自 Pexels，依 Pexels 授權可免費使用。</p>
+      </div>
+      <ul class="credits" id="credit-list"></ul>
+    </div>
+  </main>
+
+  <!-- 頁尾：用 Grid 分成四欄 -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="shop-name">店名待定</span>
+        <p>每天現烤的古早味蛋糕，用最簡單的雞蛋、麵粉和牛奶，烤出記憶裡的味道。</p>
+      </div>
+      <div>
+        <h4>逛逛</h4>
+        <ul>
+          <li><a href="products.html">全部商品</a></li>
+          <li><a href="order.html">預約取貨</a></li>
+          <li><a href="cart.html">購物車</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>關於</h4>
+        <ul>
+          <li><a href="about.html">品牌故事</a></li>
+          <li><a href="about.html#faq">常見問題</a></li>
+          <li><a href="tech.html">本站使用的網頁技術</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>新品通知</h4>
+        <p>留下 Email，新口味上市第一個知道。</p>
+        <form class="newsletter" id="newsletter" onsubmit="event.preventDefault(); showToast('謝謝訂閱！（練習網站，不會真的寄信）'); this.reset();">
+          <input type="email" required placeholder="你的 Email" aria-label="Email">
+          <button class="btn btn-small" type="submit">訂閱</button>
+        </form>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 <span class="shop-name">店名待定</span>　網頁程式設計期末作業（虛構店家）</span>
+      <span>照片來源：Pexels（<a href="tech.html#credits">出處</a>）</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // 照片出處清單從 data.js 的 CREDITS 產生
+    document.getElementById("credit-list").innerHTML = CREDITS.map(function (c) {
+      return `<li>${c.use}：<a href="${c.url}" target="_blank" rel="noopener">Pexels 照片頁面</a></li>`;
+    }).join("");
+  </script>
+</body>
+</html>
