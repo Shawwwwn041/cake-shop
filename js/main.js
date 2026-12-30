@@ -7,7 +7,7 @@ function fillShopName() {
   document.querySelectorAll(".shop-name").forEach(function (el) {
     el.textContent = SHOP_NAME;
   });
-  document.title = document.title.replace("店名待定", SHOP_NAME);
+  document.title = document.title.replace("淡淡蛋糕", SHOP_NAME);
 }
 
 // 2. 手機版的漢堡選單：按一下打開，再按一下關起來
